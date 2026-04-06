@@ -93,6 +93,21 @@ function renderCatalog() {
         });
     }
 }
+function saveCartToLocalStorage() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+function loadCartFromLocalStorage() {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+    } else {
+        cart = [];
+    }
+    updateCart();
+}
+function clearCartInLocalStorage() {
+    localStorage.removeItem("cart");
+}
 function addToCart(productId, productName, productPrice, productImage) {
     if (productName && productPrice && productImage) {
         let found = false;
@@ -115,6 +130,7 @@ function addToCart(productId, productName, productPrice, productImage) {
         }
         
         updateCart();
+        saveCartToLocalStorage();
         return;
     }
     
@@ -148,6 +164,7 @@ function addToCart(productId, productName, productPrice, productImage) {
     }
     
     updateCart();
+    saveCartToLocalStorage();
 }
 function updateCart() {
     let cartContainer = document.querySelector(".cart-items");
@@ -207,6 +224,7 @@ const removeFromCart = (productId) => {
     }
     
     updateCart();
+    saveCartToLocalStorage();
 };
 const clearCart = () => {
     if (cart.length === 0) {
@@ -215,6 +233,7 @@ const clearCart = () => {
     }
     cart = [];
     updateCart();
+    saveCartToLocalStorage();
     alert("Корзина очищена");
 };
 function checkout() {
@@ -236,6 +255,7 @@ function checkout() {
     alert(message);
     cart = [];
     updateCart();
+    saveCartToLocalStorage();
 }
 function filterProducts(category) {
     let cards = document.querySelectorAll(".product-card");
@@ -252,6 +272,7 @@ function filterProducts(category) {
     }
 }
 document.addEventListener("DOMContentLoaded", function() {
+    loadCartFromLocalStorage();
     renderCatalog();
     updateCart();
     
